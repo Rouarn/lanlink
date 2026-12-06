@@ -47,7 +47,9 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: pnpm/action-setup@v4
-        # 版本由根 package.json 的 packageManager 字段决定，这里不要再写 version，否则会冲突。
+        with:
+          # 跟随 pnpm 12 最新版；最低版本由 package.json 的 engines.pnpm 约束
+          version: 12
 
       - uses: actions/setup-node@v4
         with:
